@@ -15,7 +15,9 @@
     .locations{background:var(--yellow-2)}.location-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:18px}.map{min-height:360px;border-radius:14px;background:linear-gradient(145deg,#31383a,#202326);position:relative;overflow:hidden}.map:before{content:"";position:absolute;inset:-30%;background:repeating-linear-gradient(25deg,transparent 0 44px,rgba(255,255,255,.06) 45px 47px),repeating-linear-gradient(105deg,transparent 0 72px,rgba(255,255,255,.05) 73px 75px);transform:rotate(-8deg)}.map-label{position:absolute;left:24px;top:24px;color:#fff;font-weight:800}.pin{position:absolute;background:var(--yellow);color:var(--ink);width:38px;height:38px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;font-weight:900;box-shadow:0 8px 18px #0006}.pin b{transform:rotate(45deg)}.p1{left:31%;top:38%}.p2{left:63%;top:56%}.p3{left:48%;top:72%}.locations-list{display:grid;gap:10px}.location{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;justify-content:space-between;gap:18px}.location strong{display:block}.location small{color:var(--muted)}
     .team{background:var(--ink);color:#fff}.team-grid{display:grid;grid-template-columns:1fr .85fr;gap:50px;align-items:center}.team p{color:#d4dad5;font-size:18px}.team .card{background:#2b3032;border-color:#454b4e}.footer{background:var(--ink-2);color:#bdc4bf;padding:28px 0;font-size:13px}.footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer strong{color:#fff}
     @media(max-width:820px){.hero-grid,.location-grid,.team-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.hero{padding:65px 0 54px}.hero h1{font-size:46px}.section-head{display:block}.section-head p{margin-top:12px}nav{display:none}.top .wrap{display:block}.top span{display:block;margin-bottom:4px}.nav{height:68px}.wrap{padding:0 18px}section{padding:58px 0}.map{min-height:280px}.price-table{min-width:0;font-size:14px}.price-table th,.price-table td{padding:12px 10px}.price-table th:nth-child(2),.price-table td:nth-child(2){display:none}.price-table td:last-child{white-space:nowrap}}
-    @media(min-width:821px){.table-wrap{max-width:900px;margin:0 auto;box-shadow:0 8px 24px rgba(32,35,38,.06)}.price-table th,.price-table td{padding:14px 18px}}
+    .price-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:18px;align-items:stretch}.price-note{background:var(--ink);color:#fff;border-radius:12px;padding:26px;display:flex;flex-direction:column;justify-content:space-between}.price-note h3{font-size:24px;line-height:1.1;margin:0 0 12px}.price-note p{color:#d3d8d4;margin:0 0 18px}.price-note ul{padding-left:18px;margin:0;color:#eef0ed}.price-note li+li{margin-top:9px}.price-note .btn{align-self:flex-start;margin-top:24px}
+    @media(min-width:821px){.table-wrap{max-width:none;margin:0;box-shadow:0 8px 24px rgba(32,35,38,.06)}.price-table th,.price-table td{padding:14px 16px}}
+    @media(max-width:820px){.price-layout{grid-template-columns:1fr}.price-note{padding:22px}.price-note .btn{width:100%}}
   </style>
 </head>
 <body>
@@ -30,5 +32,18 @@
     <section id="contact"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Зв’яжіться з нами</div><h2>Обговоримо ваш запит</h2></div><p>Виїзд, регулярна співпраця, демонтаж або робота в команді — залиште контакти, і менеджер відповість.</p></div><div class="cards"><div class="card"><h3><a href="tel:+380502385580">+380 50 238 55 80</a></h3><p>Директор · В’ячеслав Борщев</p></div><div class="card"><h3>Написати менеджеру</h3><p>Форма заявки буде підключена після погодження полів і каналів отримання.</p></div><div class="card"><h3>Для підприємств</h3><p>Директор: <a href="tel:+380502385580">+380 50 238 55 80</a>. Підготуйте місто, орієнтовний обсяг і вид матеріалу — це пришвидшить розрахунок.</p></div></div></div></section>
   </main>
   <footer class="footer"><div class="wrap"><strong>Nova Metal Trade</strong><span>Купівля металобрухту · Послуги · Команда</span><span>© 2026</span></div></footer>
+  <script>
+    const priceWrap = document.querySelector('#prices .table-wrap');
+    if (priceWrap && !priceWrap.parentElement.classList.contains('price-layout')) {
+      const priceLayout = document.createElement('div');
+      priceLayout.className = 'price-layout';
+      priceWrap.replaceWith(priceLayout);
+      priceLayout.appendChild(priceWrap);
+      const priceNote = document.createElement('aside');
+      priceNote.className = 'price-note';
+      priceNote.innerHTML = '<div><h3>Як формується ціна</h3><p>Остаточна вартість залежить від виду металу та параметрів партії.</p><ul><li>якість і чистота матеріалу;</li><li>відсоток засмічення;</li><li>обсяг і спосіб доставки.</li></ul></div><a class="btn btn-main" href="tel:+380972476870">Уточнити ціну</a>';
+      priceLayout.appendChild(priceNote);
+    }
+  </script>
 </body>
 </html>
