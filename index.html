@@ -44,6 +44,25 @@
       priceNote.innerHTML = '<div><h3>Як формується ціна</h3><p>Остаточна вартість залежить від виду металу та параметрів партії.</p><ul><li>якість і чистота матеріалу;</li><li>відсоток засмічення;</li><li>обсяг і спосіб доставки.</li></ul></div><a class="btn btn-main" href="tel:+380972476870">Уточнити ціну</a>';
       priceLayout.appendChild(priceNote);
     }
+    const additionalPrices = [
+      ['Латунний радіатор', '275'],
+      ['Латунна стружка', '255'],
+      ['Алюміній — мікс', '60'],
+      ['Алюміній — електротехнічний', '100'],
+      ['Алюмінієвий радіатор', '50% від ваги'],
+      ['Титан', '70'],
+      ['Технічне срібло — немагнітне', '55 000'],
+      ['Технічне срібло — магнітне', '35 000'],
+      ['Макулатура', '1'],
+      ['ПЕТ-пляшка', '4'],
+      ['Стрейч-плівка', '4']
+    ];
+    const priceBody = document.querySelector('#prices .price-table tbody');
+    if (priceBody) additionalPrices.forEach(([name, price]) => {
+      const row = document.createElement('tr');
+      row.innerHTML = `<td>${name}</td><td>грн/кг</td><td>${price}</td>`;
+      priceBody.appendChild(row);
+    });
   </script>
 </body>
 </html>
