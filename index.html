@@ -80,7 +80,7 @@
         if(!originalText.has(node)) originalText.set(node,node.nodeValue);
         const source=originalText.get(node), key=source.trim();
         if(!key) continue;
-        const entry=Object.entries(translations.en).find(([k])=>k===key||k.toLocaleLowerCase()===key.toLocaleLowerCase()||key.includes(k));
+        const entry=Object.entries(translations.en).sort((a,b)=>b[0].length-a[0].length).find(([k])=>k===key||k.toLocaleLowerCase()===key.toLocaleLowerCase()||key.includes(k));
         const translated=lang==='en'&&entry?source.replace(entry[0],entry[1]):key;
         node.nodeValue=translated;
       }
