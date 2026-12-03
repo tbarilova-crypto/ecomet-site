@@ -84,6 +84,19 @@
         const translated=lang==='en'&&entry?source.replace(entry[0],entry[1]):key;
         node.nodeValue=translated;
       }
+      if(lang==='en'){
+        const set=(selector,value)=>{const el=document.querySelector(selector);if(el)el.textContent=value;};
+        set('.hero p','We buy ferrous and non-ferrous scrap metal from individuals, businesses and manufacturers. Bring it to a collection point or arrange a pickup.');
+        set('#prices .eyebrow','TRANSPARENT VALUATION');
+        set('#services .eyebrow','WHAT WE DO');
+        set('#locations .eyebrow','NEAR YOU');
+        set('#vacancies .eyebrow','TEAM');
+        set('#team .eyebrow','CAREER AND INTERNSHIPS');
+        set('#contact .eyebrow','GET IN TOUCH');
+        document.querySelectorAll('.price-table thead th').forEach((el,i)=>el.textContent=['MATERIAL','UNIT','PRICE'][i]||el.textContent);
+        document.querySelectorAll('.select option').forEach(option=>{const city={'Усі міста':'All cities','Дніпро':'Dnipro','Київ':'Kyiv','Кривий Ріг':'Kryvyi Rih'}[option.textContent.trim()];if(city)option.textContent=city;});
+        const footer=document.querySelector('.footer');if(footer){const spans=footer.querySelectorAll('span');if(spans[0])spans[0].textContent='Scrap metal purchasing · Services · Team';}
+      }
     }
     languageButtons.forEach(button=>button.addEventListener('click',()=>applyLanguage(button.dataset.lang)));
   </script>
